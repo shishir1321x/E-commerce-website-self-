@@ -1,0 +1,505 @@
+/* ================================
+   HOME & LIVING PAGE ONLY CSS
+   File: home&living.css
+   Theme: Cozy / Warm Premium
+   Women-like alignment + Product image backgrounds
+   ================================ */
+
+:root{
+  --hl-bg: #fff7f0;
+  --hl-surface: rgba(255,255,255,0.88);
+  --hl-text: #24150f;
+  --hl-muted: rgba(36, 21, 15, 0.68);
+  --hl-line: rgba(60, 40, 20, 0.14);
+
+  --hl-primary: #b45309;     /* warm amber */
+  --hl-primary2:#f59e0b;     /* golden */
+  --hl-accent:  #ef4444;     /* sale red */
+
+  --r-lg: 22px;
+  --r-md: 14px;
+
+  --shadow: 0 18px 40px rgba(60, 40, 20, 0.14);
+  --shadow-sm: 0 10px 24px rgba(60, 40, 20, 0.10);
+}
+
+/* Base */
+body{
+  background: var(--hl-bg);
+  color: var(--hl-text);
+}
+
+/* Soft glow background */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(900px 360px at 20% 0%, rgba(245,158,11,0.16), transparent 60%),
+    radial-gradient(900px 360px at 80% 0%, rgba(180,83,9,0.14), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.container{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+/* ================= Header (Women-like alignment) ================= */
+.hl-header{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 247, 240, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hl-line);
+}
+
+/* One row: Logo | Nav | Crumb | Actions (same as women) */
+.hl-header-row{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+/* Logo */
+.hl-logo{
+  text-decoration: none;
+  font-weight: 1000;
+  font-size: 22px;
+  color: var(--hl-text);
+  letter-spacing: .2px;
+}
+.hl-logo span{
+  color: var(--hl-primary);
+}
+
+/* Nav in the SAME row (center) */
+.hl-nav{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* IMPORTANT:
+   Your HTML has: <div class="container hl-nav-row"> inside nav.
+   That nested container can break alignment.
+   So we override it here safely: */
+.hl-nav-row{
+  width: auto;              /* ignore container width rules */
+  margin: 0;                /* cancel container margin */
+  padding: 0;               /* cancel container padding */
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Nav links */
+.hl-nav-row a{
+  text-decoration: none;
+  color: var(--hl-muted);
+  font-weight: 900;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background .15s ease, color .15s ease, transform .15s ease;
+}
+.hl-nav-row a:hover{
+  background: rgba(180,83,9,0.10);
+  color: var(--hl-text);
+  transform: translateY(-1px);
+}
+.hl-nav-row a.active{
+  background: rgba(180,83,9,0.14);
+  border: 1px solid rgba(180,83,9,0.22);
+  color: var(--hl-text);
+}
+.hl-nav-row a.sale{
+  background: rgba(239,68,68,0.10);
+  border: 1px solid rgba(239,68,68,0.18);
+  color: #b91c1c;
+}
+
+/* Breadcrumb (same position like women: right side area) */
+.hl-crumb{
+  color: var(--hl-muted);
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.hl-crumb a{
+  color: var(--hl-muted);
+  text-decoration: none;
+}
+.hl-crumb a:hover{
+  color: var(--hl-text);
+}
+.hl-crumb span{
+  margin: 0 8px;
+  opacity: .7;
+}
+
+/* Actions (right) */
+.hl-actions{
+  display: flex;
+  gap: 10px;
+  margin-left: auto; /* push actions to the far right */
+}
+
+.hl-icon{
+  text-decoration: none;
+  border: 1px solid var(--hl-line);
+  background: rgba(255,255,255,0.82);
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  color: var(--hl-text);
+  position: relative;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.hl-icon:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+  background: rgba(255,255,255,0.95);
+}
+.hl-badge{
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: var(--hl-primary);
+  color: white;
+  font-weight: 1000;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ================= Hero ================= */
+.hl-hero{
+  border-bottom: 1px solid var(--hl-line);
+  background:
+    radial-gradient(900px 360px at 20% 10%, rgba(245,158,11,0.16), transparent),
+    radial-gradient(900px 360px at 80% 10%, rgba(180,83,9,0.12), transparent);
+  padding: 26px 0;
+}
+
+.hl-hero-grid{
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.hl-pill{
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-weight: 1000;
+  font-size: 13px;
+  color: #7c2d12;
+  background: rgba(245,158,11,0.14);
+  border: 1px solid rgba(245,158,11,0.22);
+}
+
+.hl-hero-text h1{
+  font-size: 42px;
+  line-height: 1.06;
+  margin: 10px 0 10px;
+  letter-spacing: -0.4px;
+}
+
+.hl-muted{
+  color: var(--hl-muted);
+  line-height: 1.6;
+}
+
+.hl-cta{
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hl-btn{
+  display: inline-block;
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: var(--r-md);
+  font-weight: 1000;
+  border: 1px solid var(--hl-line);
+  color: var(--hl-text);
+  background: rgba(255,255,255,0.80);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+.hl-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.hl-btn.primary{
+  background: linear-gradient(135deg, var(--hl-primary), var(--hl-primary2));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 14px 30px rgba(180,83,9,0.18);
+}
+.hl-btn.ghost{
+  background: transparent;
+}
+.hl-btn.full{
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* Hero stats */
+.hl-stats{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.hl-stat{
+  border: 1px solid var(--hl-line);
+  background: rgba(255,255,255,0.82);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+  min-width: 130px;
+}
+.hl-stat strong{
+  display: block;
+  font-size: 16px;
+}
+.hl-stat span{
+  display: block;
+  color: var(--hl-muted);
+  font-size: 13px;
+}
+
+/* Feature card */
+.hl-feature{
+  border: 1px solid var(--hl-line);
+  background: rgba(255,255,255,0.84);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.hl-feature-inner{
+  padding: 18px;
+}
+.hl-price{
+  margin: 12px 0;
+  font-size: 22px;
+  font-weight: 1000;
+}
+.hl-old{
+  text-decoration: line-through;
+  color: rgba(36,21,15,0.55);
+  font-weight: 800;
+  font-size: 14px;
+  margin-left: 8px;
+}
+.hl-list{
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+  color: var(--hl-muted);
+  padding-left: 0;
+}
+.hl-list li{
+  padding-left: 18px;
+  position: relative;
+}
+.hl-list li::before{
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--hl-primary);
+  font-weight: 1000;
+}
+
+/* ================= Layout ================= */
+.hl-layout{
+  padding: 18px 0 30px;
+}
+
+/* ================= Products ================= */
+.hl-topbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.hl-products{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* PERFECT ALIGNMENT FIX:
+   Make every card same structure + button bottom */
+.hl-product{
+  border: 1px solid var(--hl-line);
+  background: rgba(255,255,255,0.90);
+  border-radius: 22px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.hl-product:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  background: rgba(255,255,255,0.98);
+}
+
+/* Normalize text spacing so cards match */
+.hl-product h4{
+  margin: 2px 0 4px;
+}
+.hl-product p{
+  margin: 0;
+}
+
+/* Image area */
+.hl-img{
+  height: 160px;
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(245,158,11,0.32), rgba(180,83,9,0.18));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+/* Overlay highlight (keeps tag readable) */
+.hl-img::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.28));
+}
+.hl-img > *{
+  position: relative;
+  z-index: 2;
+}
+
+/* Tag / badge */
+.hl-tag{
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  background: rgba(255,255,255,0.90);
+  border: 1px solid var(--hl-line);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1000;
+  font-size: 12px;
+}
+.hl-tag.sale{
+  background: rgba(239,68,68,0.12);
+  border-color: rgba(239,68,68,0.22);
+  color: #b91c1c;
+}
+
+/* Rating */
+.hl-rating{
+  margin-top: 8px;
+  font-size: 14px;
+  color: #f59e0b;
+}
+
+/* Push price + button to bottom for perfect alignment */
+.hl-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.hl-pprice{
+  font-weight: 1000;
+}
+
+/* Add button */
+.hl-add{
+  border: 1px solid var(--hl-line);
+  background: rgba(180,83,9,0.10);
+  padding: 9px 12px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font-weight: 1000;
+  transition: transform .15s ease, background .15s ease;
+}
+.hl-add:hover{
+  background: rgba(180,83,9,0.16);
+  transform: translateY(-1px);
+}
+
+/* ================= Footer ================= */
+.hl-footer{
+  border-top: 1px solid var(--hl-line);
+  padding: 14px 0;
+  background: rgba(255,255,255,0.55);
+}
+.hl-footrow{
+  text-align: center;
+  color: var(--hl-muted);
+  font-weight: 900;
+}
+
+/* ================= PRODUCT BACKGROUND IMAGES =================
+   Add your own links or use local images like: images/clock.jpg
+   These match the classes I gave in your corrected HTML:
+   .hl-img.clock, .hl-img.vase, etc.
+*/
+.hl-img.clock   { background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPG0cbGEg4aCVuU5gC_ke9rzScyNiGHaUmBQ&s"); }
+.hl-img.vase    { background-image: url("https://i.pinimg.com/736x/29/b5/d3/29b5d38d09fae6d182d5192b107fee40.jpg"); }
+.hl-img.knife   { background-image: url("https://islamicshopsbd.com/wp-content/uploads/2023/12/ForgingKitchenKnife-1.webp"); }
+.hl-img.bedsheet{ background-image: url("https://allorabd.com/wp-content/uploads/2025/04/2.jpg"); }
+.hl-img.basket  { background-image: url("https://img.drz.lazcdn.com/static/bd/p/34137821102e503d6ef5f7a42d7fe777.jpg_720x720q80.jpg"); }
+.hl-img.candle  { background-image: url("https://bryanandcandy.com/cdn/shop/files/05_Candle_packof_4_100g_1000x.jpg?v=1760160096"); }
+.hl-img.lamp    { background-image: url("https://smartdeal.com.bd/public/uploads/all/vXH6SREEwVaj0RjxvxzZgag8GE4rjhg0c1eoLXqk.jpg"); }
+.hl-img.frames  { background-image: url("https://m.media-amazon.com/images/I/71aOr-LXAwS._AC_UF894,1000_QL80_.jpg"); }
+.hl-img.pan     { background-image: url("https://www.iferi.com/cdn/shop/files/0c24cc5d-5fce-4765-893f-0f1c50755443.49ae178830c0a6ecff1566c1aae9fe3a_e6d80855-8565-491b-b6b4-6659833505da.jpg?v=1746340296"); }
+
+/* ================= Responsive ================= */
+@media (max-width: 980px){
+  .hl-header-row{
+    justify-content: center;
+  }
+  .hl-nav{
+    order: 2;
+    flex-basis: 100%;
+  }
+  .hl-crumb{
+    order: 3;
+  }
+  .hl-actions{
+    order: 4;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 900px){
+  .hl-hero-grid{ grid-template-columns: 1fr; }
+  .hl-products{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px){
+  .hl-products{ grid-template-columns: 1fr; }
+  .hl-hero-text h1{ font-size: 34px; }
+  .hl-crumb{ display: none; }
+}

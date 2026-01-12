@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopNova — Beauty</title>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="index.css" />
+  <!-- Beauty page only CSS -->
+  <link rel="stylesheet" href="beauty.css" />
+</head>
+<body>
+
+  <!-- Header (Aligned like Women page) -->
+  <header class="b-header">
+    <div class="container b-header-row">
+
+      <!-- Logo -->
+      <a class="b-logo" href="index.html">Khlo<span>.com</span></a>
+
+      <!-- Nav -->
+      <nav class="nav">
+        <div class="container nav-row">
+          <a href="men.html">Men</a>
+          <a href="women.html">Women</a>
+          <a href="home & living.html">Home & Living</a>
+          <a href="beauty.html">Beauty</a>
+          <a href="grocery.html">Groceries</a>
+          <a class="sale" href="sales.html">Sale</a>
+        </div>
+      </nav>
+
+      <!-- Crumb -->
+      <div class="b-crumb">
+        <a href="index.html">Home</a> <span>›</span> <strong>Beauty</strong>
+      </div>
+
+      <!-- Actions -->
+      <div class="b-actions">
+        <a href="#" class="b-icon" title="Account">👤</a>
+        <a href="#" class="b-icon" title="Wishlist">✨</a>
+        <a href="#" class="b-icon b-cart" title="Cart">🛒 <span class="b-badge">2</span></a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="b-hero">
+    <div class="container b-hero-grid">
+
+      <div class="b-hero-text">
+        <p class="b-pill">Glow Season ✨</p>
+        <h1>Beauty & Skincare</h1>
+        <p class="b-muted">
+          Discover skincare, makeup, fragrance, and self-care essentials — curated for every glow.
+        </p>
+
+        <div class="b-cta">
+          <a href="#products" class="b-btn primary">Shop Beauty</a>
+          <a href="#filters" class="b-btn ghost">Explore Routine</a>
+        </div>
+
+        <div class="b-stats">
+          <div class="b-stat"><strong>Skincare</strong><span>Essentials</span></div>
+          <div class="b-stat"><strong>Makeup</strong><span>Trends</span></div>
+          <div class="b-stat"><strong>Fragrance</strong><span>Top Picks</span></div>
+        </div>
+      </div>
+
+      <div class="b-feature">
+        <div class="b-feature-inner">
+          <h2>Routine Kit Deal</h2>
+          <p class="b-muted">Cleanser + Moisturizer + Sunscreen</p>
+
+          <div class="b-price">
+            ৳1199 <span class="b-old">৳1599</span>
+          </div>
+
+          <ul class="b-list">
+            <li>Daily glow routine</li>
+            <li>Suitable for most skin types</li>
+            <li>7-day easy returns</li>
+          </ul>
+
+          <a class="b-btn primary full" href="#products">Shop Kit</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Layout -->
+  <main class="container b-layout" id="filters">
+
+    <!-- Products -->
+    <section class="b-content" id="products">
+
+      <!-- Optional topbar/sort (keep commented safely) -->
+      <!--
+      <div class="b-topbar">
+        <p class="b-muted"><strong>40</strong> items found</p>
+
+        <div class="b-sort">
+          <label for="bsort">Sort:</label>
+          <select id="bsort">
+            <option>Recommended</option>
+            <option>Newest</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Top Rated</option>
+          </select>
+        </div>
+      </div>
+      -->
+
+      <div class="b-products">
+        <article class="b-product">
+          <div class="b-img cleanser"><span class="b-tag">New</span></div>
+          <h4>Hydrating Cleanser</h4>
+          <p class="b-muted">Gentle • Daily</p>
+          <div class="b-rating">⭐⭐⭐⭐☆ <span class="b-muted">(312)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳499 <span class="b-old">৳649</span></p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+
+        <article class="b-product">
+          <div class="b-img serum"></div>
+          <h4>Vitamin C Serum</h4>
+          <p class="b-muted">Brightening • Glow</p>
+          <div class="b-rating">⭐⭐⭐⭐⭐ <span class="b-muted">(201)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳899</p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+
+        <article class="b-product">
+          <div class="b-img sunscreen"><span class="b-tag sale">-20%</span></div>
+          <h4>Sunscreen SPF 50</h4>
+          <p class="b-muted">No white cast • Daily</p>
+          <div class="b-rating">⭐⭐⭐⭐☆ <span class="b-muted">(527)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳599 <span class="b-old">৳749</span></p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+
+        <article class="b-product">
+          <div class="b-img lipstick"></div>
+          <h4>Matte Lipstick</h4>
+          <p class="b-muted">Long lasting • Smooth</p>
+          <div class="b-rating">⭐⭐⭐⭐☆ <span class="b-muted">(90)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳399</p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+
+        <article class="b-product">
+          <div class="b-img hairoil"></div>
+          <h4>Hair Oil (Nourish)</h4>
+          <p class="b-muted">Shine • Strength</p>
+          <div class="b-rating">⭐⭐⭐⭐⭐ <span class="b-muted">(146)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳349</p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+
+        <article class="b-product">
+          <div class="b-img perfume"><span class="b-tag">Hot</span></div>
+          <h4>Perfume Mist</h4>
+          <p class="b-muted">Fresh • Everyday</p>
+          <div class="b-rating">⭐⭐⭐⭐☆ <span class="b-muted">(188)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳699</p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+
+        <article class="b-product">
+          <div class="b-img brushset"></div>
+          <h4>Makeup Brush Set</h4>
+          <p class="b-muted">Soft • Blend</p>
+          <div class="b-rating">⭐⭐⭐⭐☆ <span class="b-muted">(74)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳799</p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+
+        <article class="b-product">
+          <div class="b-img moisturizer"></div>
+          <h4>Moisturizer (Gel)</h4>
+          <p class="b-muted">Hydrate • Light</p>
+          <div class="b-rating">⭐⭐⭐⭐⭐ <span class="b-muted">(220)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳549</p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+
+        <article class="b-product">
+          <div class="b-img mask"></div>
+          <h4>Face Mask Pack</h4>
+          <p class="b-muted">Calm • Refresh</p>
+          <div class="b-rating">⭐⭐⭐⭐☆ <span class="b-muted">(61)</span></div>
+          <div class="b-row">
+            <p class="b-pprice">৳299</p>
+            <button class="b-add">Add</button>
+          </div>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="b-footer">
+    <div class="container b-footrow">
+      <p>© 2026 ShopNova. Beauty collection.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

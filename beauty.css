@@ -1,0 +1,402 @@
+/* =================================
+   BEAUTY PAGE ONLY CSS (beauty.css)
+   Aligned like Women page (grid + cards)
+   Theme: Clean + Lavender/Pink
+   ================================= */
+
+:root{
+  --b-bg: #fbfbff;
+  --b-surface: rgba(255,255,255,0.88);
+  --b-text: #171125;
+  --b-muted: #6d667d;
+  --b-line: rgba(25, 18, 38, 0.10);
+
+  --b-primary: #8b5cf6;   /* lavender */
+  --b-secondary: #ec4899; /* pink */
+
+  --r-lg: 22px;
+  --r-md: 14px;
+  --shadow: 0 18px 40px rgba(23, 17, 37, 0.12);
+  --shadow-sm: 0 10px 24px rgba(23, 17, 37, 0.08);
+}
+
+/* Override global dark theme */
+body{
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(139,92,246,0.16), transparent 60%),
+    radial-gradient(1000px 500px at 90% 20%, rgba(236,72,153,0.14), transparent 60%),
+    linear-gradient(180deg, #fbfbff 0%, #fff7fb 45%, #ffffff 100%);
+  background-attachment: fixed;
+  color: var(--b-text);
+}
+
+/* keep same width as your site */
+.container{
+  width: min(1100px, 92%);
+}
+
+/* ================= Header ================= */
+
+.b-header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 251, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--b-line);
+}
+
+.b-header-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.b-logo{
+  text-decoration: none;
+  font-weight: 1000;
+  font-size: 22px;
+  color: var(--b-text);
+  letter-spacing: 0.3px;
+}
+.b-logo span{
+  background: linear-gradient(135deg, var(--b-primary), var(--b-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Breadcrumb */
+.b-crumb{
+  color: var(--b-muted);
+  font-weight: 900;
+  font-size: 14px;
+}
+.b-crumb a{
+  color: var(--b-muted);
+  text-decoration: none;
+}
+.b-crumb a:hover{
+  color: var(--b-text);
+}
+.b-crumb span{
+  margin: 0 8px;
+  opacity: 0.7;
+}
+
+/* Actions */
+.b-actions{
+  display: flex;
+  gap: 10px;
+}
+.b-icon{
+  text-decoration: none;
+  border: 1px solid var(--b-line);
+  background: rgba(255,255,255,0.82);
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  color: var(--b-text);
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.b-icon:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.b-badge{
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: var(--b-secondary);
+  color: white;
+  font-weight: 1000;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ================= Hero ================= */
+
+.b-hero{
+  border-bottom: 1px solid var(--b-line);
+  background:
+    radial-gradient(900px 360px at 20% 10%, rgba(139,92,246,0.16), transparent),
+    radial-gradient(900px 360px at 80% 10%, rgba(236,72,153,0.14), transparent);
+  padding: 28px 0;
+}
+
+.b-hero-grid{
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.b-pill{
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(236,72,153,0.10);
+  border: 1px solid rgba(236,72,153,0.20);
+  color: #b4236a;
+  font-weight: 1000;
+  font-size: 13px;
+}
+
+.b-hero-text h1{
+  font-size: 40px;
+  line-height: 1.06;
+  margin: 10px 0 10px;
+  letter-spacing: -0.5px;
+}
+
+.b-muted{
+  color: var(--b-muted);
+  line-height: 1.6;
+}
+
+/* Buttons (if you use them) */
+.b-cta{
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.b-btn{
+  display: inline-block;
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: var(--r-md);
+  font-weight: 1000;
+  border: 1px solid var(--b-line);
+  color: var(--b-text);
+  background: rgba(255,255,255,0.82);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.b-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.b-btn.primary{
+  background: linear-gradient(135deg, var(--b-primary), var(--b-secondary));
+  border-color: transparent;
+  color: white;
+}
+.b-btn.ghost{
+  background: transparent;
+}
+.b-btn.full{
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* Stats (if you use them) */
+.b-stats{
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.b-stat{
+  border: 1px solid var(--b-line);
+  background: rgba(255,255,255,0.82);
+  border-radius: 16px;
+  padding: 12px 14px;
+  min-width: 120px;
+}
+.b-stat strong{
+  display: block;
+  font-size: 16px;
+}
+.b-stat span{
+  display: block;
+  color: var(--b-muted);
+  font-size: 13px;
+}
+
+/* Feature card (if you use it) */
+.b-feature{
+  border: 1px solid var(--b-line);
+  background: rgba(255,255,255,0.86);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.b-feature-inner{
+  padding: 18px;
+}
+.b-price{
+  margin: 12px 0;
+  font-size: 22px;
+  font-weight: 1000;
+}
+.b-old{
+  text-decoration: line-through;
+  color: var(--b-muted);
+  font-weight: 800;
+  font-size: 14px;
+  margin-left: 8px;
+}
+.b-list{
+  list-style: none;
+  color: var(--b-muted);
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.b-list li{
+  padding-left: 18px;
+  position: relative;
+}
+.b-list li::before{
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--b-secondary);
+}
+
+/* ================= Layout ================= */
+/* Your beauty page HTML currently uses only products (filters commented).
+   So keep layout SIMPLE like women page. */
+.b-layout{
+  padding: 18px 0 30px;
+}
+
+/* ================= Products (Aligned like Women) ================= */
+
+.b-products{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* Product card */
+.b-product{
+  border: 1px solid var(--b-line);
+  background: rgba(255,255,255,0.90);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.b-product:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+/* Image box */
+.b-img{
+  height: 160px;
+  border-radius: 18px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+
+  /* fallback gradient if no class image used */
+  background-image: linear-gradient(135deg, rgba(139,92,246,0.55), rgba(236,72,153,0.35));
+}
+
+/* overlay */
+.b-img::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.35));
+}
+.b-img > *{
+  position: relative;
+  z-index: 1;
+}
+
+/* Tag / badge */
+.b-tag{
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid var(--b-line);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1100;
+  font-size: 12px;
+}
+.b-tag.sale{
+  background: rgba(236,72,153,0.12);
+  border-color: rgba(236,72,153,0.22);
+  color: #b4236a;
+}
+
+.b-rating{
+  margin-top: 6px;
+  font-size: 14px;
+  color: #f59e0b;
+}
+
+.b-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.b-pprice{
+  font-weight: 1100;
+}
+
+.b-add{
+  border: 1px solid var(--b-line);
+  background: rgba(236,72,153,0.10);
+  padding: 9px 12px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font-weight: 1000;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.b-add:hover{
+  background: rgba(236,72,153,0.16);
+  transform: translateY(-1px);
+}
+
+/* ================= Footer ================= */
+.b-footer{
+  border-top: 1px solid var(--b-line);
+  padding: 14px 0;
+  background: rgba(255,255,255,0.60);
+}
+.b-footrow{
+  color: var(--b-muted);
+  font-weight: 900;
+  text-align: center;
+}
+
+/* ==========================
+   OPTIONAL BACKGROUND IMAGES
+   Use like: <div class="b-img cleanser">...</div>
+   ========================== */
+.b-img.cleanser   { background-image: url("https://thealamsbd.com/wp-content/uploads/2023/10/Cerave-Hydrating-Cleanser-236-ML.jpg"); }
+.b-img.serum      { background-image: url("https://www.banglashoppers.com/media/catalog/product/cache/9af7f8e97be1f1789cdcbfb1c782c6e6/v/i/vitc-serum-3_1400x.jpg"); }
+.b-img.sunscreen  { background-image: url("https://joypersonalcare.com/cdn/shop/files/Dry_Touch_SPF50_50ml_1500X1500_08f92e3f-5ea6-41e2-9dc8-09f96646fe52.jpg?v=1747218444"); }
+.b-img.lipstick   { background-image: url("https://m.media-amazon.com/images/I/51whWS0xHkL._AC_UF1000,1000_QL80_.jpg"); }
+.b-img.hairoil    { background-image: url("https://m.media-amazon.com/images/I/41uiLQkB1NL._AC_UF1000,1000_QL80_.jpg"); }
+.b-img.perfume    { background-image: url("https://cloudshopbd.com/wp-content/uploads/2025/01/Victorias-Secret-Jasmine-Noir-Fragrance-Body-Mist.webp"); }
+.b-img.brushset   { background-image: url("https://anonnas.com/wp-content/uploads/2021/11/8a0c70582b87ef76c481f26475b42255-1.jpg"); }
+.b-img.moisturizer{ background-image: url("https://plumgoodness.com/cdn/shop/files/01.1.jpg?v=1767351241&width=1214"); }
+.b-img.mask       { background-image: url("https://www.shankara.in/cdn/shop/articles/7_Benefits_of_Using_Facial_Masks_for_Glowing_Skin_5a3cb65b-655e-48fe-92c2-0c847a22d2a3.jpg?v=1758093156&width=2048"); }
+
+/* ================= Responsive ================= */
+@media (max-width: 900px){
+  .b-hero-grid{ grid-template-columns: 1fr; }
+  .b-products{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px){
+  .b-products{ grid-template-columns: 1fr; }
+  .b-hero-text h1{ font-size: 34px; }
+}

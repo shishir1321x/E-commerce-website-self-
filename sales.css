@@ -1,0 +1,372 @@
+:root{
+  --s-bg: #fff6f6;
+  --s-surface: rgba(255,255,255,0.88);
+  --s-text: #201113;
+  --s-muted: #6d5f63;
+  --s-line: rgba(32, 17, 19, 0.12);
+
+  --s-primary: #ef4444;   /* red */
+  --s-primary2:#f97316;   /* orange */
+  --s-accent: #111827;
+
+  --r-lg: 22px;
+  --r-md: 14px;
+  --shadow: 0 18px 40px rgba(32, 17, 19, 0.12);
+  --shadow-sm: 0 10px 24px rgba(32, 17, 19, 0.08);
+}
+
+body{
+  background: var(--s-bg);
+  color: var(--s-text);
+}
+
+.container{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+/* ================= HEADER (Women-like) ================= */
+.s-header{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 246, 246, 0.90);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--s-line);
+}
+
+/* Row 1: Logo | Crumb | Actions */
+.s-header-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+/* Logo */
+.s-logo{
+  text-decoration: none;
+  font-weight: 1000;
+  font-size: 22px;
+  color: var(--s-text);
+}
+.s-logo span{
+  background: linear-gradient(135deg, var(--s-primary), var(--s-primary2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Crumb centered feel */
+.s-crumb{
+  color: var(--s-muted);
+  font-weight: 900;
+  font-size: 14px;
+}
+.s-crumb a{
+  color: var(--s-muted);
+  text-decoration: none;
+}
+.s-crumb a:hover{ color: var(--s-text); }
+.s-crumb span{
+  margin: 0 8px;
+  opacity: .7;
+}
+
+/* Actions */
+.s-actions{
+  display: flex;
+  gap: 10px;
+}
+.s-icon{
+  text-decoration: none;
+  border: 1px solid var(--s-line);
+  background: rgba(255,255,255,0.82);
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  color: var(--s-text);
+  position: relative;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.s-icon:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.s-badge{
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: var(--s-primary);
+  color: white;
+  font-weight: 1000;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* Row 2: Nav */
+.s-nav{
+  border-top: 1px solid var(--s-line);
+}
+.s-nav-row{
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.s-nav-row a{
+  text-decoration: none;
+  color: var(--s-muted);
+  font-weight: 900;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background .15s ease, color .15s ease;
+}
+.s-nav-row a:hover{
+  background: rgba(239,68,68,0.10);
+  color: var(--s-text);
+}
+.s-nav-row a.active{
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.22);
+  color: var(--s-text);
+}
+.s-nav-row a.sale{
+  background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(249,115,22,0.10));
+  border: 1px solid rgba(239,68,68,0.22);
+  color: #b91c1c;
+}
+
+/* ================= HERO ================= */
+.s-hero{
+  border-bottom: 1px solid var(--s-line);
+  background:
+    radial-gradient(900px 360px at 20% 10%, rgba(239,68,68,0.18), transparent),
+    radial-gradient(900px 360px at 80% 10%, rgba(249,115,22,0.14), transparent);
+  padding: 26px 0;
+}
+
+.s-hero-grid{
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.s-pill{
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-weight: 1000;
+  font-size: 13px;
+  color: #991b1b;
+  background: rgba(239,68,68,0.14);
+  border: 1px solid rgba(239,68,68,0.25);
+}
+
+.s-hero-text h1{
+  font-size: 46px;
+  line-height: 1.02;
+  margin: 10px 0 10px;
+  letter-spacing: -0.6px;
+}
+
+.s-muted{ color: var(--s-muted); line-height: 1.6; }
+
+.s-cta{
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.s-btn{
+  display: inline-block;
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: var(--r-md);
+  font-weight: 1000;
+  border: 1px solid var(--s-line);
+  color: var(--s-text);
+  background: rgba(255,255,255,0.80);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.s-btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.s-btn.primary{
+  background: linear-gradient(135deg, var(--s-primary), var(--s-primary2));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(239,68,68,0.22);
+}
+.s-btn.ghost{ background: transparent; }
+.s-btn.full{ display:block; width:100%; text-align:center; }
+
+/* Strip */
+.s-strip{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.s-strip-item{
+  border: 1px solid var(--s-line);
+  background: rgba(255,255,255,0.82);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+  min-width: 150px;
+}
+.s-strip-item strong{ display:block; }
+.s-strip-item span{ display:block; font-size: 13px; }
+
+/* Countdown */
+.s-countdown{
+  border: 1px solid var(--s-line);
+  background: rgba(255,255,255,0.82);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.s-count-inner{ padding: 18px; }
+.s-timer{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 14px 0 14px;
+}
+.s-time{
+  border: 1px solid var(--s-line);
+  background: rgba(255,255,255,0.86);
+  border-radius: 18px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.s-time strong{ display:block; font-size: 22px; }
+.s-time span{ display:block; font-size: 12px; color: var(--s-muted); font-weight: 900; }
+.s-note{ font-size: 12px; margin-top: 10px; color: var(--s-muted); }
+
+/* ================= PRODUCTS ================= */
+.s-layout{ padding: 18px 0 30px; }
+
+.s-products{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.s-product{
+  border: 1px solid var(--s-line);
+  background: rgba(255,255,255,0.90);
+  border-radius: 22px;
+  padding: 14px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.s-product:hover{ transform: translateY(-4px); box-shadow: var(--shadow); }
+
+.s-img{
+  height: 160px;
+  border-radius: 18px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+/* overlay */
+.s-img::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.35));
+}
+.s-img > *{ position: relative; z-index: 2; }
+
+/* badges */
+.s-badge2{
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255,255,255,0.90);
+  border: 1px solid var(--s-line);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1000;
+  font-size: 12px;
+}
+.s-chip{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.22);
+  color: #991b1b;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 1000;
+  font-size: 12px;
+}
+
+.s-rating{ margin-top: 6px; font-size: 14px; color: #f59e0b; }
+.s-row{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.s-price{ font-weight: 1000; }
+.s-old{
+  text-decoration: line-through;
+  color: var(--s-muted);
+  font-weight: 800;
+  font-size: 14px;
+  margin-left: 8px;
+}
+.s-add{
+  border: 1px solid var(--s-line);
+  background: rgba(239,68,68,0.10);
+  padding: 9px 12px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font-weight: 1000;
+}
+.s-add:hover{ background: rgba(239,68,68,0.16); }
+
+/* ===== Images (use local images folder) ===== */
+.s-img.hood   { background-image: url("https://brandwear.co.nz/cdn/shop/products/worn-as-colour-mens-premium-hoodie-5120-100_Cotton_1200x.jpg?v=1643849815"); }
+.s-img.serum  { background-image: url("https://shaddho.com.bd/public/uploads/all/j0hAOecPfdMtYVmGtcb6eKNDCDESsL3q5nvGqVce.jpg"); }
+.s-img.tote   { background-image: url("https://m.media-amazon.com/images/S/aplus-media-library-service-media/a154b485-b3f0-4a79-99e5-b429e2cbaf31.__CR0,0,300,400_PT0_SX300_V1___.jpg"); }
+.s-img.decor  { background-image: url("https://static-01.daraz.com.bd/p/190da77cec5dbc003aeec2a14953d89b.jpg"); }
+.s-img.shoes  { background-image: url("https://i5.walmartimages.com/seo/Damyuan-Running-Shoes-Men-Fashion-Sneakers-Casual-Walking-Shoes-Sport-Athletic-Shoes-Lightweight-Breathable-Comfortable_4114141f-7d26-4dd7-933d-babc24080395.516ad145e1a1d8d82a801ac48231950d.jpeg"); }
+.s-img.gel    { background-image: url("https://www.banglashoppers.com/media/catalog/product/cache/de79bc5569b5032044bc83e7c1343c50/c/e/cerave_-_moisturising_cream_for_normal_to_dry_skin_-_453g.jpg"); }
+.s-img.lamp   { background-image: url("https://i5.walmartimages.com/seo/Oneach-3-Way-Dimmable-Table-Lamp-Set-of-2-with-USBC-A-24-Resin-Farmhouse-Touch-Control-Bedside-Lamps-for-Living-Room-Bedroom_4d0add5f-d606-4822-8f0d-272c649e6c03.efcd4d3d182904da967bae8bf16ad4d1.jpeg"); }
+.s-img.perfume{ background-image: url("https://www.paikaree.com.bd/public/uploads/products/photos/victorias-secret-dream-fragrance-mist-perfume---250ml-paikaree-WKqp.webp"); }
+
+/* ================= FOOTER ================= */
+.s-footer{
+  border-top: 1px solid var(--s-line);
+  padding: 14px 0;
+  background: rgba(255,255,255,0.55);
+}
+.s-footrow{
+  text-align: center;
+  color: var(--s-muted);
+  font-weight: 900;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px){
+  .s-hero-grid{ grid-template-columns: 1fr; }
+  .s-products{ grid-template-columns: repeat(2, 1fr); }
+  .s-timer{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px){
+  .s-products{ grid-template-columns: 1fr; }
+  .s-hero-text h1{ font-size: 34px; }
+}
